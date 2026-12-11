@@ -36,8 +36,19 @@ async function run() {
     throw new Error(`Expected exactly 5 phases, found ${data.phases.length}`);
   }
 
+  const expectedPhaseLabels = ['Parse', 'Split', 'Extract', 'Edit', 'Classify'];
+  if (JSON.stringify(data.phases.map((phase) => phase.label)) !== JSON.stringify(expectedPhaseLabels)) {
+    throw new Error(`Unexpected phase labels: ${data.phases.map((phase) => phase.label).join(', ')}`);
+  }
+
   if (!Array.isArray(data.useCases) || data.useCases.length !== 5) {
     throw new Error(`Expected exactly 5 useCases, found ${data.useCases.length}`);
+  }
+
+  const expectedCapabilitySlugs = ['parse', 'extract', 'split', 'classify', 'edit'];
+  const actualCapabilitySlugs = data.useCases.map((useCase) => useCase.slug);
+  if (JSON.stringify(actualCapabilitySlugs) !== JSON.stringify(expectedCapabilitySlugs)) {
+    throw new Error(`Unexpected capability slugs: ${actualCapabilitySlugs.join(', ')}`);
   }
 
   if (!Array.isArray(data.gapRows) || data.gapRows.length === 0) {
@@ -50,6 +61,11 @@ async function run() {
 
   if (!Array.isArray(data.payloadCollectionPreviews) || data.payloadCollectionPreviews.length === 0) {
     throw new Error(`Invalid or empty payloadCollectionPreviews`);
+  }
+
+  const previewSlugs = data.payloadCollectionPreviews.map((preview) => preview.slug).sort();
+  if (JSON.stringify(previewSlugs) !== JSON.stringify(['classify', 'edit', 'extract', 'parse', 'split'])) {
+    throw new Error(`Unexpected API preview slugs: ${previewSlugs.join(', ')}`);
   }
 
   console.log('API contract smoke test PASSED successfully!');

@@ -16,12 +16,14 @@ Status: Complete.
 
 ## Phase 1: Payload Backend
 
-Status: Complete (Verified on localhost).
+Status: Foundation complete (Verified on localhost); CMS persistence remains gated behind an approved content/tenant model.
 
 - Added Payload CMS as a separate backend app under `reducto-backend/`.
 - Defined collections for site settings, workflow phases, use cases, gap analyses, schema templates, and documents, policies, audits, clauses, comparisons.
-- Implemented `/api/reducto-content` endpoint mapping the local/dynamic collection structures into the frontend-safe DTO contract (`ReductoContent`).
+- Implemented a read-only `/api/reducto-content` endpoint backed by the canonical frontend-safe DTO contract (`ReductoContent`); public GETs have no seed/write side effects.
 - Configured local development database bindings (Cloudflare D1/R2) via Wrangler proxy mocks.
+- Restricted private document/workflow collections to authenticated users for all CRUD operations.
+- Upgraded the backend to Next.js 16.2.9 and added backend lint/build/integration checks to CI.
 - Added backend API contract smoke tests and frontend environment switch with static fallback for local integration.
 
 ## Phase 1A: Repository And CI
@@ -34,9 +36,9 @@ Status: Cloudflare-ready.
 
 ## Phase 2: Workflow Persistence
 
-Status: Planned.
+Status: Deferred until the content and tenant ownership model is approved.
 
-- Persist use cases, gaps, and workflow phases.
+- Persist use cases, gaps, and workflow phases without changing the public DTO contract.
 - Add review/publish states.
 - Add regression checks against use-case coverage.
 

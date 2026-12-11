@@ -19,6 +19,7 @@ export function LandingSections({ sections, onJump }: LandingSectionsProps) {
               className="landingSection__cta"
               href={section.ctaHref}
               onClick={(event) => {
+                if (!section.ctaHref.startsWith("#")) return;
                 event.preventDefault();
                 onJump?.(section.ctaHref);
               }}

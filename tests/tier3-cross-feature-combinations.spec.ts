@@ -78,10 +78,9 @@ test.describe('Tier 3: Cross-Feature Combinations', () => {
   test('T3-Cross-5: Try your own CTA click, scrolling, then SiteFooter platform CTA click', async ({ page }) => {
     await page.goto('/');
     
-    // Click Try your own
+    // Verify Try your own points to the real Studio surface
     const tryFree = page.locator('.topNav__primary', { hasText: 'Try your own' });
-    await tryFree.click();
-    await expect(page).toHaveURL(/#use-cases/);
+    await expect(tryFree).toHaveAttribute('href', 'https://studio.reducto.ai/');
 
     // Click footer's Explore platform
     const footerWorkflow = page.locator('.siteFooter__cta button', { hasText: 'Explore platform' });

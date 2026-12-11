@@ -12,7 +12,7 @@ flowchart LR
   Page --> Island["Client product island"]
   Island --> Adapter["Typed content adapter"]
   Adapter --> Seed["Local Reducto product seed data"]
-  Adapter --> Handoff["API capability DTO fixtures"]
+  Adapter --> Handoff["Canonical public content DTO"]
   Island -. "Optional HTTP fetch" .-> Backend["Optional content API"]
 ```
 
@@ -32,7 +32,7 @@ flowchart LR
 
 ## Payload Backend App Integration
 
-Payload runs as a separate backend/headless CMS app under `reducto-backend`, completely isolated from the browser frontend. The public frontend presents Reducto document AI capabilities and can optionally consume remote content via `fetchReductoContent`, which validates a narrow response at `/api/reducto-content` and falls back to frontend-only defaults when the backend is not running or fails validation.
+Payload runs as a separate backend/headless CMS app under `reducto-backend`, completely isolated from the browser frontend. The public frontend presents Reducto document AI capabilities and can optionally consume remote content via `fetchReductoContent`, which validates a narrow response at the read-only `/api/reducto-content` route and falls back to frontend-only defaults when the backend is not running or fails validation. The public route has no seed/write side effects; private document/workflow collections require an authenticated user.
 
 Current frontend capability previews cover:
 
@@ -57,7 +57,8 @@ Deployment boundary:
 
 - Frontend: this Next.js app, exported statically and deployed to Cloudflare Pages.
 - Backend: separate Payload app, deployed independently (e.g. to Cloudflare).
-- Contract: backend responses map to the existing `ReductoContent` shape, validated at runtime.
+- Contract: backend responses map to the existing `ReductoContent` shape through `src/data/reducto-public-content.ts`, validated at runtime.
+- Access boundary: public content is read-only; private collections deny unauthenticated read/create/update/delete operations.
 - Rule: do not import Payload server packages, collection config, or CMS server helpers into frontend components or `src/data`.
 
 ## Open Questions

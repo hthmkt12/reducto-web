@@ -99,10 +99,10 @@ export function WorkflowPanels({
           </div>
           {gapRows.map((row, index) => (
             <div className="gapTable__row" role="row" key={row.area}>
-              <span role="cell">{row.area}</span>
-              <span className={`gapDot gapDot--${index % 2 === 0 ? "magenta" : "warm"}`} role="cell" />
-              <span role="cell">{row.details}</span>
-              <span className="gapTable__status" role="cell">
+              <span role="cell" aria-colindex={1}>{row.area}</span>
+              <span className={`gapDot gapDot--${index % 2 === 0 ? "magenta" : "warm"}`} role="cell" aria-label="Indicator" aria-colindex={4} />
+              <span role="cell" aria-colindex={3}>{row.details}</span>
+              <span className="gapTable__status" role="cell" aria-colindex={2}>
                 {row.status}
               </span>
             </div>

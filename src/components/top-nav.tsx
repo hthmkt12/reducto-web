@@ -28,6 +28,7 @@ export function TopNav({ navItems, onJump }: TopNavProps): JSX.Element {
               className="topNav__link"
               href={item.href}
               onClick={(event) => {
+                if (!item.href.startsWith("#")) return;
                 event.preventDefault();
                 onJump?.(item.href);
               }}
@@ -40,21 +41,15 @@ export function TopNav({ navItems, onJump }: TopNavProps): JSX.Element {
         <div className="topNav__actions">
           <a
             className="topNav__ghost"
-            href="#contact"
-            onClick={(event) => {
-              event.preventDefault();
-              onJump?.("#contact");
-            }}
+            href="https://reducto.ai/contact"
+            data-cta="contact-sales"
           >
             Contact sales
           </a>
           <a
             className="topNav__primary"
-            href="#use-cases"
-            onClick={(event) => {
-              event.preventDefault();
-              onJump?.("#use-cases");
-            }}
+            href="https://studio.reducto.ai/"
+            data-cta="try-your-own"
           >
             Try your own
           </a>

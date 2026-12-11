@@ -20,6 +20,15 @@ export const metadata: Metadata = {
   title: "Reducto",
   description:
     "A warm-paper editorial site for Reducto, the agentic document platform for AI teams.",
+  metadataBase: new URL("https://reducto.pages.dev"),
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Reducto — Agentic document platform",
+    description: "Parse, split, extract, edit, and classify complex documents for AI teams.",
+    url: "https://reducto.pages.dev/",
+    siteName: "Reducto",
+    type: "website",
+  },
 };
 
 type RootLayoutProps = {

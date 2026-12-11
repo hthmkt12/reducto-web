@@ -34,10 +34,9 @@ test.describe('Tier 4: Real-world Workloads', () => {
     const gapRows = page.locator('.gapTable__row');
     await expect(gapRows).toHaveCount(5);
 
-    // 6. User decides to try their own document
+    // 6. User can reach the real Studio surface
     const tryFreeBtn = page.locator('.topNav__primary', { hasText: 'Try your own' });
-    await tryFreeBtn.click();
-    await expect(page).toHaveURL(/#use-cases/);
+    await expect(tryFreeBtn).toHaveAttribute('href', 'https://studio.reducto.ai/');
   });
 
   test('T4-Workload-2: Hash-driven entry and deep-dive', async ({ page }) => {
@@ -54,10 +53,9 @@ test.describe('Tier 4: Real-world Workloads', () => {
     await clauseUc.click();
     await expect(page.locator('.codeFrame')).toContainText("capability: 'classify'");
 
-    // Click contact sales
+    // Verify contact sales points to the real sales destination
     const demoBtn = page.locator('.topNav__ghost', { hasText: 'Contact sales' });
-    await demoBtn.click();
-    await expect(page).toHaveURL(/#contact/);
+    await expect(demoBtn).toHaveAttribute('href', 'https://reducto.ai/contact');
   });
 
   test('T4-Workload-3: Dynamic Backend Sync and Hot Swap Simulation', async ({ page }) => {
