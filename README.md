@@ -46,7 +46,7 @@ Integration architecture:
 Reducto frontend repo/app -> HTTP Fetch / api/reducto-content -> optional content backend
 ```
 
-The backend is a standalone application in the `reducto-backend/` directory, designed to deploy independently from the landing page if dynamic content is needed.
+The backend is a standalone pnpm application in the `reducto-backend/` directory, designed to deploy independently from the landing page if dynamic content is needed. Its public `/api/reducto-content` route is read-only and returns the canonical frontend-safe DTO; authenticated users are required for private document/workflow collections.
 
 ## Local Development with Content Backend
 
@@ -83,6 +83,7 @@ This repo includes a GitHub Actions workflow at `.github/workflows/ci.yml`. It r
 - `npm ci`
 - `npm run build`
 - local Cloudflare Pages smoke and E2E tests against `out/`
+- backend `pnpm install --frozen-lockfile`, lint, build, and integration tests
 - production Cloudflare Pages deploy on pushes to `main` when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` are configured
 
 ## Open Questions

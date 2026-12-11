@@ -53,3 +53,38 @@ jobs:
             exit 0
           fi
           npx --yes wrangler pages deploy out --project-name reducto --branch main
+
+  backend-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: reducto-backend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Install backend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint backend
+        run: pnpm run lint
+
+      - name: Build backend
+        run: pnpm run build
+        env:
+          LOCAL_BUILD: true
+          PAYLOAD_SECRET: ci-test-secret
+
+      - name: Run backend integration tests
+        run: pnpm run test:int
+        env:
+          LOCAL_BUILD: true
+          PAYLOAD_SECRET: ci-test-secret

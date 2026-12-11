@@ -209,3 +209,47 @@ Living bugfix memory for Reducto. Before fixing any bug, check this file for mat
 
 - Run `npm.cmd run build`.
 - Push the workflow update and confirm the PR CI falls back to local smoke/E2E when Vercel auth fails.
+
+## 2026-07-17 - Backend Next and React Server Build Mismatch
+
+### Symptoms
+
+- Backend production build failed while rendering `/_not-found` with `useContext is not a function` and route generation errors.
+
+### Root Cause
+
+- The backend used Next 15.4.11 while the installed OpenNext/Payload toolchain required a newer Next release, producing an incompatible React server bundle.
+
+### Common Triggers
+
+- Upgrading OpenNext or Payload without keeping the Next.js major/minor version within the package peer dependency range.
+
+### Solutions
+
+- Upgrade the backend to Next.js 16.2.9 and align `eslint-config-next`; regenerate the pnpm lockfile.
+
+### Verification
+
+- Run `pnpm run build` in `reducto-backend` and verify all routes generate successfully.
+
+## 2026-07-17 - Public Content Seed and Private Collection Exposure
+
+### Symptoms
+
+- The public content GET route could seed records or write to the database, while private collections allowed unauthenticated access.
+
+### Root Cause
+
+- Route reads were coupled to seed helpers and collection access rules returned `true` for every operation.
+
+### Common Triggers
+
+- Calling a public landing-page endpoint before CMS records exist, or adding a collection without explicit authenticated access rules.
+
+### Solutions
+
+- Serve the public route from the canonical read-only DTO module with cache-aware CORS headers, and require `req.user` for private collection CRUD operations.
+
+### Verification
+
+- Run `scripts/smoke-test-content.js` against the production backend build and run the backend integration test suite.
