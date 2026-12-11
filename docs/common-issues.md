@@ -253,3 +253,26 @@ Living bugfix memory for Reducto. Before fixing any bug, check this file for mat
 ### Verification
 
 - Run `scripts/smoke-test-content.js` against the production backend build and run the backend integration test suite.
+
+## 2026-12-11 - CI Fails On ubuntu-latest And Latest pnpm
+
+### Symptoms
+
+- `build-and-smoke` fails at `npx playwright install --with-deps chromium` with `Playwright does not support chromium on ubuntu26.04-x64`.
+- `backend-checks` fails at `pnpm install --frozen-lockfile` with `ERR_PNPM_UNSUPPORTED_ENGINE` (wanted `^9 || ^10`, current pnpm 12.29.0).
+
+### Root Cause
+
+- `ubuntu-latest` moved to Ubuntu 26.04, which Playwright does not support, and `corepack enable` without a pinned version downloads the newest pnpm, outside the backend `engines.pnpm` range.
+
+### Common Triggers
+
+- Any workflow that uses a floating runner label or an unpinned package manager.
+
+### Solutions
+
+- Pin both jobs to `ubuntu-24.04` and run `corepack prepare pnpm@10.32.0 --activate` after `corepack enable`.
+
+### Verification
+
+- Re-run the PR checks and confirm both `build-and-smoke` and `backend-checks` pass.

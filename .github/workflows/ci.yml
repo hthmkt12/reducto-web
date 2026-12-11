@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-and-smoke:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -55,7 +55,7 @@ jobs:
           npx --yes wrangler pages deploy out --project-name reducto --branch main
 
   backend-checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: reducto-backend
@@ -69,7 +69,9 @@ jobs:
           node-version: 24.15.0
 
       - name: Enable pnpm
-        run: corepack enable
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.32.0 --activate
 
       - name: Install backend dependencies
         run: pnpm install --frozen-lockfile
