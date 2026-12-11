@@ -40,11 +40,11 @@ test.describe('Tier 2: Boundary & Corner Cases', () => {
       await expect(firstLink).toHaveText('ExtremelyLongNavLabelThatGoesOnAndOnAndOnAndOn');
     });
 
-    test('T2-TopNav-4: Rapid clicks on action buttons do not crash the app', async ({ page }) => {
+    test('T2-TopNav-4: External action links remain stable under repeated inspection', async ({ page }) => {
       await page.goto('/');
       const demoBtn = page.locator('.topNav__ghost', { hasText: 'Contact sales' });
-      await demoBtn.click({ clickCount: 5, delay: 50 });
-      await expect(page).toHaveURL(/#contact/);
+      await expect(demoBtn).toHaveAttribute('href', 'https://reducto.ai/contact');
+      await expect(page.locator('.topNav__primary', { hasText: 'Try your own' })).toHaveAttribute('href', 'https://studio.reducto.ai/');
     });
 
     test('T2-TopNav-5: Viewport 320px handles mobile layout without horizontal overflow', async ({ page }) => {

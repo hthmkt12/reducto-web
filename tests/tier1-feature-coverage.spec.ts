@@ -31,16 +31,14 @@ test.describe('Tier 1: Feature Coverage', () => {
       await expect(page).toHaveURL(/#workflow/);
     });
 
-    test('T1-TopNav-4: Click Contact sales triggers navigation to contact anchor', async ({ page }) => {
+    test('T1-TopNav-4: Contact sales points to the real sales destination', async ({ page }) => {
       const contactLink = page.locator('.topNav__ghost', { hasText: 'Contact sales' });
-      await contactLink.click();
-      await expect(page).toHaveURL(/#contact/);
+      await expect(contactLink).toHaveAttribute('href', 'https://reducto.ai/contact');
     });
 
-    test('T1-TopNav-5: Click Try your own triggers navigation to use-cases anchor', async ({ page }) => {
+    test('T1-TopNav-5: Try your own points to Reducto Studio', async ({ page }) => {
       const useCasesLink = page.locator('.topNav__primary', { hasText: 'Try your own' });
-      await useCasesLink.click();
-      await expect(page).toHaveURL(/#use-cases/);
+      await expect(useCasesLink).toHaveAttribute('href', 'https://studio.reducto.ai/');
     });
   });
 

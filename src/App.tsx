@@ -135,7 +135,9 @@ export default function App({ apiUrl }: { apiUrl?: string }) {
         <section className="pageIntro" aria-label="Reducto introduction">
           <EditorialHero
             onReviewWorkflow={() => jumpTo("#workflow")}
-            onOpenSchema={() => jumpTo("#schema")}
+            onOpenSchema={() => {
+              window.location.href = "https://docs.reducto.ai/";
+            }}
           />
         </section>
 
@@ -169,7 +171,9 @@ export default function App({ apiUrl }: { apiUrl?: string }) {
 
         <SiteFooter
           onReviewWorkflow={() => jumpTo("#workflow")}
-          onOpenSchema={() => jumpTo("#schema")}
+          onOpenSchema={() => {
+            window.location.href = "https://docs.reducto.ai/";
+          }}
         />
       </main>
     </div>

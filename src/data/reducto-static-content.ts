@@ -173,7 +173,7 @@ export const landingSections = [
     summary:
       "Start with a few difficult files, then move the same document intelligence into production pipelines without reworking the interface.",
     ctaLabel: "Contact sales",
-    ctaHref: "#contact",
+    ctaHref: "https://reducto.ai/contact",
     items: [
       {
         label: "Studio",
