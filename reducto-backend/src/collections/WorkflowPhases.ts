@@ -6,7 +6,10 @@ export const WorkflowPhases: CollectionConfig = {
     useAsTitle: 'label',
   },
   access: {
-    read: () => true,
+    read: ({ req }) => Boolean(req.user),
+    create: ({ req }) => Boolean(req.user),
+    update: ({ req }) => Boolean(req.user),
+    delete: ({ req }) => Boolean(req.user),
   },
   fields: [
     {
